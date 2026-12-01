@@ -111,6 +111,61 @@
         }
     });
 
+    function visuallyHideNative(el) {
+        if (!el) return;
+        el.style.position = "absolute";
+        el.style.opacity = "0";
+        el.style.width = "1px";
+        el.style.height = "1px";
+        el.style.left = "0";
+        el.style.bottom = "0";
+        el.style.pointerEvents = "none";
+        el.style.margin = "0";
+        el.style.padding = "0";
+        el.style.border = "0";
+        el.tabIndex = -1;
+    }
+
+    function bindFormResetSync(el) {
+        const parentForm = el && el.form;
+        if (parentForm && parentForm.dataset.customUiResetBound !== "true") {
+            parentForm.dataset.customUiResetBound = "true";
+            parentForm.addEventListener("reset", function () {
+                setTimeout(function () {
+                    if (window.CustomUI && typeof window.CustomUI.sync === "function") {
+                        window.CustomUI.sync();
+                    }
+                }, 20);
+            });
+        }
+    }
+
+    function showCustomInvalid(el, visibleTarget, message) {
+        if (!visibleTarget) return;
+        visibleTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+        visibleTarget.style.borderColor = "#e11d48";
+        visibleTarget.style.boxShadow = "0 0 0 4px rgba(225, 29, 72, 0.18)";
+        if (typeof window.showToast === "function") {
+            window.showToast(message || "Harap lengkapi pilihan ini terlebih dahulu.", "error");
+        } else {
+            let hint = visibleTarget.parentElement && visibleTarget.parentElement.querySelector(".custom-ui-error-hint");
+            if (!hint && visibleTarget.parentElement) {
+                hint = document.createElement("p");
+                hint.className = "custom-ui-error-hint text-[11px] font-semibold text-rose-600 mt-1 ml-1";
+                visibleTarget.parentElement.appendChild(hint);
+            }
+            if (hint) {
+                hint.textContent = message || "Harap lengkapi pilihan ini terlebih dahulu.";
+                setTimeout(function () {
+                    if (hint && hint.parentNode) hint.remove();
+                }, 3500);
+            }
+        }
+        try {
+            visibleTarget.focus({ preventScroll: true });
+        } catch (err) {}
+    }
+
     // =========================================================================
     // 1. CUSTOM SELECT DROPDOWN
     // =========================================================================
@@ -119,7 +174,8 @@
         if (selectEl.classList.contains("no-custom-select")) return;
 
         selectEl.dataset.customUiInit = "true";
-        selectEl.style.display = "none";
+        visuallyHideNative(selectEl);
+        bindFormResetSync(selectEl);
 
         // Hide any existing static sibling chevron icon in parent wrapper
         const parent = selectEl.parentElement;
@@ -342,7 +398,14 @@
             if (activeOpt) {
                 trigger.querySelector(".custom-select-label").textContent = activeOpt.textContent.trim();
             }
+            trigger.style.borderColor = "#e2e8f0";
+            trigger.style.boxShadow = "0 2px 6px rgba(0,0,0,0.03)";
             buildOptions();
+        });
+
+        selectEl.addEventListener("invalid", function (e) {
+            e.preventDefault();
+            showCustomInvalid(selectEl, trigger, "Harap pilih salah satu opsi terlebih dahulu.");
         });
 
         // Helper method on selectEl for programmatic sync
@@ -375,7 +438,8 @@
         if (dateInput.classList.contains("no-custom-datepicker")) return;
 
         dateInput.dataset.customDateInit = "true";
-        dateInput.style.display = "none";
+        visuallyHideNative(dateInput);
+        bindFormResetSync(dateInput);
 
         // Container
         const container = document.createElement("div");
@@ -903,6 +967,10 @@
 
         dateInput.addEventListener("change", dateInput._syncCustomDate);
         dateInput.addEventListener("input", dateInput._syncCustomDate);
+        dateInput.addEventListener("invalid", function (e) {
+            e.preventDefault();
+            showCustomInvalid(dateInput, displayInput, "Harap pilih tanggal terlebih dahulu.");
+        });
     }
 
     // =========================================================================

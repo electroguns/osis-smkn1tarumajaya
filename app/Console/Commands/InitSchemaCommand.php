@@ -89,11 +89,10 @@ class InitSchemaCommand extends Command
 
             $this->info("Import completed: {$successCount} statements executed.");
 
-            // Jalankan migrasi tambahan yang ada di database/migrations
-            $this->info('Running pending migrations...');
-            Artisan::call('migrate', ['--force' => true]);
-            $this->info('Pending migrations executed.');
-        }
+        // Jalankan migrasi tambahan yang ada di database/migrations
+        $this->info('Running pending migrations...');
+        Artisan::call('migrate', ['--force' => true]);
+        $this->info('Pending migrations executed.');
 
         return 0;
     }

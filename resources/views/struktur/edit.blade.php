@@ -137,12 +137,12 @@
                                         <option value="ketua_divisi_humas" {{ $currentJabatan == 'ketua_divisi_humas' ? 'selected' : '' }}>Ketua Divisi Humas</option>
                                         <option value="ketua_divisi_agama" {{ $currentJabatan == 'ketua_divisi_agama' ? 'selected' : '' }}>Ketua Divisi Agama</option>
                                         <option value="ketua_divisi_olahraga" {{ $currentJabatan == 'ketua_divisi_olahraga' ? 'selected' : '' }}>Ketua Divisi Olahraga</option>
-                                        <option value="ketua_divisi_artmedia" {{ $currentJabatan == 'ketua_divisi_artmedia' ? 'selected' : '' }}>Ketua Divisi Art & Media</option>
+                                        <option value="ketua_divisi_artmedia" {{ $currentJabatan == 'ketua_divisi_artmedia' ? 'selected' : '' }}>Ketua Divisi Seni &amp; Media</option>
 
                                         <option value="anggota_divisi_humas" {{ $currentJabatan == 'anggota_divisi_humas' ? 'selected' : '' }}>Anggota Divisi Humas</option>
                                         <option value="anggota_divisi_agama" {{ $currentJabatan == 'anggota_divisi_agama' ? 'selected' : '' }}>Anggota Divisi Agama</option>
                                         <option value="anggota_divisi_olahraga" {{ $currentJabatan == 'anggota_divisi_olahraga' ? 'selected' : '' }}>Anggota Divisi Olahraga</option>
-                                        <option value="anggota_divisi_artmedia" {{ $currentJabatan == 'anggota_divisi_artmedia' ? 'selected' : '' }}>Anggota Divisi Art & Media</option>
+                                        <option value="anggota_divisi_artmedia" {{ $currentJabatan == 'anggota_divisi_artmedia' ? 'selected' : '' }}>Anggota Divisi Seni &amp; Media</option>
                                     </select>
                                     <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

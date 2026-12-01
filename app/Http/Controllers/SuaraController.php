@@ -29,19 +29,18 @@ class SuaraController extends Controller
 
         $text = strtr($text, $replace);
 
-        // hapus simbol/spasi/titik/dash
-        $text = preg_replace('/[^a-z]/', '', $text);
+        // hapus simbol kecuali spasi agar batas kata tetap terjaga (mencegah 'kelas sudah' -> 'kelasudah' cocok 'asu')
+        $text = preg_replace('/[^a-z\s]/', ' ', $text);
 
-        // huruf berulang
+        // huruf berulang pada masing-masing kata
         $text = preg_replace('/(.)\\1+/', '$1', $text);
 
-        return trim($text);
+        return trim(preg_replace('/\s+/', ' ', $text));
     }
 
     private $blacklist = [
         'anjing',
         'anjg',
-        'anj',
         'njing',
         'bangsat',
         'bangst',
@@ -68,29 +67,38 @@ class SuaraController extends Controller
         'plenger',
     ];
 
-    private function fuzzyMatch($text, $word)
+    private function containsProfanity(string $rawText): bool
     {
-        $text = strtolower($text);
+        $normalizedSentence = $this->normalizeText($rawText);
+        $words = preg_split('/\s+/', $normalizedSentence, -1, PREG_SPLIT_NO_EMPTY);
+        $rawReplaced = strtr(strtolower($rawText), [
+            '0' => 'o', '1' => 'i', '3' => 'e', '4' => 'a', '5' => 's', '7' => 't', '@' => 'a', '$' => 's',
+        ]);
 
-        // normalisasi angka jadi huruf
-        $replace = [
-            '0' => 'o',
-            '1' => 'i',
-            '3' => 'e',
-            '4' => 'a',
-            '5' => 's',
-            '7' => 't',
-        ];
-        $text = strtr($text, $replace);
+        foreach ($this->blacklist as $badword) {
+            $normBad = preg_replace('/(.)\\1+/', '$1', strtolower($badword));
 
-        // huruf-huruf berurutan dengan noise di antaranya
-        $pattern = implode('[^a-z]*', str_split($word));
-        if (preg_match("/$pattern/i", $text)) {
-            return true;
+            // 1. Cek kecocokan persis per kata atau kata kasar terselip tanda baca (mis. a*s*u / a.n.j.i.n.g)
+            foreach ($words as $w) {
+                if ($w === $normBad) {
+                    return true;
+                }
+                if (strlen($normBad) >= 4 && str_contains($w, $normBad)) {
+                    return true;
+                }
+                if (strlen($normBad) >= 5 && abs(strlen($w) - strlen($normBad)) <= 1 && levenshtein($w, $normBad) <= 1) {
+                    return true;
+                }
+            }
+
+            // 2. Cek kata kasar yang dipisah simbol/spasi tunggal per huruf (tetap pakai batas bukan-huruf di kiri & kanan)
+            $pattern = '(?<![a-z])' . implode('[^a-z\n]{0,2}', str_split($normBad)) . '(?![a-z])';
+            if (preg_match("/{$pattern}/i", $rawReplaced)) {
+                return true;
+            }
         }
 
-        // toleransi typo 1–2 huruf
-        return levenshtein($text, $word) <= 3;
+        return false;
     }
 
     public function store(Request $request)
@@ -100,55 +108,45 @@ class SuaraController extends Controller
             'kategori' => 'required|string',
             'rating'   => 'nullable|integer|min:1|max:10',
             'saran'    => 'required|string|min:5|max:1000',
+        ], [
+            'kategori.required' => 'Kategori aspirasi wajib dipilih.',
+            'saran.required' => 'Isi pesan aspirasi wajib diisi.',
+            'saran.min' => 'Pesan aspirasi minimal 5 karakter.',
         ]);
 
         if ($validator->fails()) {
-
             return response()->json([
                 'status' => 'error',
                 'errors' => $validator->errors(),
             ], 422);
         }
 
-        $normalized = $this->normalizeText($request->saran);
-
-        foreach ($this->blacklist as $badword) {
-            $normalizedBadword = $this->normalizeText($badword);
-
-            // exact normalized
-            if (str_contains($normalized, $normalizedBadword)) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Bahasa tidak pantas terdeteksi.'
-                ], 422);
-            }
-
-            // fuzzy match
-            if ($this->fuzzyMatch($request->saran, $badword)) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Bahasa tidak pantas terdeteksi.'
-                ], 422);
-            }
+        if ($this->containsProfanity($request->saran)) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Bahasa tidak pantas terdeteksi.'
+            ], 422);
         }
 
-        $aiResponse = Http::withHeaders([
-            'Authorization' => 'Bearer ' . env('OPENROUTER_API_KEY'),
-            'Content-Type' => 'application/json',
-            'HTTP-Referer' => env('APP_URL'),
+        $moderation = null;
 
-        ])->post('https://openrouter.ai/api/v1/chat/completions', [
-
-            'model' => 'openai/gpt-4o-mini',
-            'temperature' => 0,
-            'max_tokens' => 80,
-            'response_format' => [
-                'type' => 'json_object'
-            ],
-            'messages' => [
-                [
-                    'role' => 'system',
-                    'content' => '
+        if (!empty(env('OPENROUTER_API_KEY'))) {
+            try {
+                $aiResponse = Http::timeout(12)->withHeaders([
+                    'Authorization' => 'Bearer ' . env('OPENROUTER_API_KEY'),
+                    'Content-Type' => 'application/json',
+                    'HTTP-Referer' => env('APP_URL', 'http://localhost'),
+                ])->post('https://openrouter.ai/api/v1/chat/completions', [
+                    'model' => 'openai/gpt-4o-mini',
+                    'temperature' => 0,
+                    'max_tokens' => 80,
+                    'response_format' => [
+                        'type' => 'json_object'
+                    ],
+                    'messages' => [
+                        [
+                            'role' => 'system',
+                            'content' => '
         Anda adalah sistem moderasi komentar Bahasa Indonesia.
 
         Tugas:
@@ -203,62 +201,35 @@ class SuaraController extends Controller
         "reason": "Alasan spesifik"
         }
         '
-                ],
-                [
-                    'role' => 'user',
-                    'content' => $request->saran
-                ]
-            ]
-        ]);
+                        ],
+                        [
+                            'role' => 'user',
+                            'content' => $request->saran
+                        ]
+                    ]
+                ]);
 
-        // cek request AI gagal
-        if ($aiResponse->failed()) {
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'AI moderation gagal'
-            ], 500);
+                if ($aiResponse->successful()) {
+                    $aiData = $aiResponse->json();
+                    $content = $aiData['choices'][0]['message']['content'] ?? null;
+                    if (is_array($content)) {
+                        $content = $content[0]['text'] ?? '';
+                    }
+                    if ($content) {
+                        $cleanJson = str_replace(['```json', '```'], '', $content);
+                        $decoded = json_decode(trim($cleanJson), true);
+                        if (is_array($decoded)) {
+                            $moderation = $decoded;
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('OpenRouter moderasi suara gagal, menggunakan filter lokal: ' . $e->getMessage());
+            }
         }
 
-        // ambil json response
-        $aiData = $aiResponse->json();
-
-        // ambil content AI
-        $content = $aiData['choices'][0]['message']['content'] ?? null;
-
-        // Handle jika content array
-        if (is_array($content)) {
-
-            $content = $content[0]['text'] ?? '';
-        }
-
-        if (!$content) {
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'AI tidak mengembalikan konten'
-            ], 500);
-        }
-
-        // bersihkan markdown
-        $cleanJson = str_replace(['```json', '```'], '', $content);
-
-        // decode jadi array
-        $moderation = json_decode(trim($cleanJson), true);
-
-        // fallback kalau json invalid
-        if (!$moderation) {
-
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Format respon AI tidak valid',
-                'raw' => $content,
-                'decoded' => $aiData
-            ], 500);
-        }
-
-        // blok toxic
-        if (($moderation['is_toxic'] ?? false) === true) {
+        // blok toxic jika AI mendeteksi pelanggaran
+        if (is_array($moderation) && ($moderation['is_toxic'] ?? false) === true) {
 
             return response()->json([
                 'status' => 'error',
@@ -269,8 +240,8 @@ class SuaraController extends Controller
         }
 
         try {
-            // 2. Simpan ke Database
-            Suara::create([
+            // 2. Simpan ke Database (resilient terhadap tabel tanpa AUTO_INCREMENT)
+            \App\Support\DbInsert::createResilient(Suara::class, [
                 'kategori' => $request->kategori,
                 'rating'   => $request->kategori === 'apresiasi' ? $request->rating : null,
                 'saran'    => $request->saran,
@@ -282,10 +253,11 @@ class SuaraController extends Controller
                 'status' => 'success',
                 'message' => 'Suara berhasil terkirim! Terima kasih.'
             ], 200);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Gagal menyimpan kotak aspirasi: ' . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => 'Terjadi kesalahan server.'
+                'message' => 'Terjadi kesalahan server saat menyimpan aspirasi.'
             ], 500);
         }
     }

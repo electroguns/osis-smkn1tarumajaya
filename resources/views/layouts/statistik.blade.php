@@ -55,7 +55,7 @@
                     @endif
                 </div>
                 <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-                    Statistik <span class="text-rose-600">Keuangan</span> OSIS
+                    Infaq <span class="text-rose-600">Keuangan</span>
                 </h2>
                 <p class="mt-4 text-lg text-slate-500 leading-relaxed">
                     Wujud keterbukaan informasi penggunaan anggaran kegiatan OSIS SMKN 1 Tarumajaya secara berkala.

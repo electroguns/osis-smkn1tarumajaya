@@ -38,7 +38,7 @@
                   'humas' => 'Humas',
                   'agama' => 'Agama',
                   'olahraga' => 'Olahraga',
-                  'artmedia' => 'Art & Media',
+                  'artmedia' => 'Seni & Media',
               ];
           @endphp
 
@@ -229,7 +229,7 @@
                                           alt="Ketua Divisi {{ $label }}" loading="lazy"
                                           class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110">
                                   @else
-                                      <img src="{{ asset('image/fotoosis.png') }}" alt="Default Photo"
+                                      <img src="{{ asset('image/fotoosis.png') }}" alt="Foto Bawaan"
                                           class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110">
                                   @endif
                               </div>

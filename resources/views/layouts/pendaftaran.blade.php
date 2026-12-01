@@ -30,7 +30,7 @@
         </div>
 
         {{-- Formulir Pendaftaran --}}
-        <form id="register-form"
+        <form id="register-form" onsubmit="event.preventDefault(); submitForm();"
             class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 space-y-6">
 
             <div class="space-y-1.5">
@@ -71,22 +71,24 @@
             <div class="space-y-1.5">
                 <label for="divisi" class="block text-sm font-bold text-slate-700 ml-1">Pilihan
                     Divisi</label>
-                <select id="divisi" required
-                    class="w-full px-5 py-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 transition-all duration-200 appearance-none cursor-pointer">
-                    <option value="" disabled selected>Pilih divisi yang sesuai minatmu...</option>
-                    <optgroup label="Inti">
-                        <option>Ketua</option>
-                        <option>Wakil Ketua</option>
-                        <option>Sekretaris</option>
-                        <option>Bendahara</option>
-                    </optgroup>
-                    <optgroup label="Sekbid">
-                        <option>Humas</option>
-                        <option>ArtMedia</option>
-                        <option>Keagamaan</option>
-                        <option>Olahraga</option>
-                    </optgroup>
-                </select>
+                <div class="relative">
+                    <select id="divisi" required
+                        class="w-full px-5 py-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 transition-all duration-200 appearance-none cursor-pointer">
+                        <option value="" disabled selected>Pilih divisi yang sesuai minatmu...</option>
+                        <optgroup label="Inti">
+                            <option value="Ketua">Ketua</option>
+                            <option value="Wakil Ketua">Wakil Ketua</option>
+                            <option value="Sekretaris">Sekretaris</option>
+                            <option value="Bendahara">Bendahara</option>
+                        </optgroup>
+                        <optgroup label="Sekbid">
+                            <option value="Humas">Humas</option>
+                            <option value="ArtMedia">ArtMedia</option>
+                            <option value="Keagamaan">Keagamaan</option>
+                            <option value="Olahraga">Olahraga</option>
+                        </optgroup>
+                    </select>
+                </div>
             </div>
 
             <div class="space-y-1.5">
@@ -129,7 +131,7 @@
             @endif
 
             <div id="reg-message"
-                class="hidden text-center text-sm font-bold p-3 rounded-2xl shadow-lg shadow-rose-200 transition-all duration-300 transform hover:-translate-y-1 active:scale-95 items-center justify-center gap-2 animate-pulse">
+                class="hidden text-center text-sm font-bold p-4 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 shadow-sm items-center justify-center gap-2">
             </div>
 
         </form>

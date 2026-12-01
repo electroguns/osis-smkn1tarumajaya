@@ -20,10 +20,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (config('app.env') === 'production' || 
-            app()->environment('production') || 
-            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ||
-            (request()->server('HTTP_HOST') && str_contains(request()->server('HTTP_HOST'), 'onrender.com'))) {
+        $host = request()->server('HTTP_HOST') ?? '';
+        $isLocalHost = str_starts_with($host, 'localhost')
+            || str_starts_with($host, '127.0.0.1')
+            || str_starts_with($host, '[::1]')
+            || str_ends_with(explode(':', $host)[0], '.test');
+
+        $isHttpsProxy = (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+            || str_contains($host, 'onrender.com');
+
+        if ($isHttpsProxy || ((config('app.env') === 'production' || app()->environment('production')) && !$isLocalHost)) {
             URL::forceScheme('https');
         }
     }

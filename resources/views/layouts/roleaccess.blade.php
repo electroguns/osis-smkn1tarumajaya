@@ -22,18 +22,18 @@
                     'ketua_divisi_humas' => 'Ketua Divisi Humas',
                     'ketua_divisi_agama' => 'Ketua Divisi Agama',
                     'ketua_divisi_olahraga' => 'Ketua Divisi Olahraga',
-                    'ketua_divisi_artmedia' => 'Ketua Divisi Art & Media',
+                    'ketua_divisi_artmedia' => 'Ketua Divisi Seni & Media',
                     'anggota_divisi_humas' => 'Anggota Divisi Humas',
                     'anggota_divisi_agama' => 'Anggota Divisi Agama',
                     'anggota_divisi_olahraga' => 'Anggota Divisi Olahraga',
-                    'anggota_divisi_artmedia' => 'Anggota Divisi Art & Media',
+                    'anggota_divisi_artmedia' => 'Anggota Divisi Seni & Media',
                 ];
 
                 $allPengurusRoles = array_keys($roleLabels);
 
                 $dashboardAccess = [
                     'finance' => [
-                        'title' => 'Review Keuangan',
+                        'title' => 'Infaq Keuangan',
                         'allowed' => ['ketua', 'wakil', 'sekretaris', 'bendahara', 'ketua_divisi_humas', 'ketua_divisi_agama', 'ketua_divisi_olahraga', 'ketua_divisi_artmedia'],
                     ],
                     'admin_osis' => [
@@ -45,7 +45,7 @@
                         'allowed' => ['ketua', 'wakil', 'sekretaris', 'bendahara', 'ketua_divisi_humas', 'ketua_divisi_agama', 'ketua_divisi_olahraga', 'ketua_divisi_artmedia'],
                     ],
                     'event' => [
-                        'title' => 'Manajemen Event',
+                        'title' => 'Manajemen Acara',
                         'allowed' => $allPengurusRoles,
                     ],
                     'reports' => [
@@ -73,11 +73,11 @@
                         'allowed' => null,
                     ],
                     'arsip_create' => [
-                        'title' => 'Upload Kenangan Baru',
+                        'title' => 'Unggah Kenangan Baru',
                         'allowed' => ['ketua', 'wakil', 'sekretaris', 'ketua_divisi_humas', 'ketua_divisi_artmedia', 'anggota_divisi_humas', 'anggota_divisi_artmedia'],
                     ],
                     'logbook' => [
-                        'title' => 'Logbook Aktivitas',
+                        'title' => 'Catatan Aktivitas',
                         'allowed' => ['ketua', 'wakil'],
                     ],
                 ];
@@ -98,20 +98,20 @@
                 $isFullAccess = in_array($currentRole, ['ketua', 'wakil']);
             @endphp
 
-            {{-- ================= HEADER DASHBOARD ADMINISTRATOR ================= --}}
+            {{-- ================= HEADER DASBOR PENGELOLA ================= --}}
             <div class="mb-8">
                 <div class="max-w-xl">
                     <div class="apple-glass-pill mb-3">
                         <span class="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-pulse"></span>
                         <span class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-rose-700">
-                            Administrator
+                            Pengelola
                         </span>
                     </div>
 
                     <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                        Dashboard
+                        Dasbor
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-rose-700 to-[#571319]">
-                            Administrator
+                            Pengelola
                         </span>
                     </h2>
 
@@ -123,7 +123,7 @@
                         <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100/80 border border-rose-200/50 text-rose-700 uppercase tracking-wide ml-1">
                             {{ $roleLabels[$currentRole] ?? str_replace('_', ' ', Auth::user()->role ?? 'Admin') }}
                         </span>.
-                        Semua sistem validasi dan monitoring organisasi aktif.
+                        Semua sistem validasi dan pemantauan organisasi aktif.
                     </p>
                 </div>
             </div>
@@ -139,10 +139,10 @@
                 </div>
                 <div class="h-3.5 w-px bg-amber-300/60 hidden sm:block shrink-0"></div>
                 <p class="text-xs text-slate-700 font-medium leading-relaxed flex-1">
-                    Role akun Anda adalah <strong class="text-rose-700">{{ $roleLabels[$currentRole] ?? ucfirst(str_replace('_', ' ', $currentRole)) }}</strong>. Akses fitur dashboard disesuaikan dengan wewenang resmi organisasi Anda. Modul yang terkunci dapat diklik untuk melihat informasi izin role.
+                    Jabatan akun Anda adalah <strong class="text-rose-700">{{ $roleLabels[$currentRole] ?? ucfirst(str_replace('_', ' ', $currentRole)) }}</strong>. Akses fitur dasbor disesuaikan dengan wewenang resmi organisasi Anda. Modul yang terkunci dapat diklik untuk melihat informasi izin jabatan.
                 </p>
                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/90 border border-amber-200/80 text-amber-900 uppercase tracking-widest shrink-0 self-start sm:self-auto shadow-sm">
-                    {{ $isFullAccess ? 'Full Access' : ($roleLabels[$currentRole] ?? 'Restricted Access') }}
+                    {{ $isFullAccess ? 'Akses Penuh' : ($roleLabels[$currentRole] ?? 'Akses Terbatas') }}
                 </span>
             </div>
 
@@ -157,7 +157,7 @@
                     <div class="absolute -bottom-28 -left-28 w-96 h-96 bg-gradient-to-tr from-[#571319]/15 via-rose-400/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 
                     <div class="relative z-10">
-                        {{-- Header Pusat Kendali (Renamed Dashboard Utama) --}}
+                        {{-- Header Pusat Kendali --}}
                         <div class="mb-8">
                             <div class="apple-glass-pill mb-2.5">
                                 <span class="w-2 h-2 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
@@ -167,7 +167,7 @@
                                 <span>⚡ Pusat Kendali & Modul Terpadu</span>
                             </h3>
                             <p class="text-slate-500 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                                Akses terpadu ke seluruh modul monitoring organisasi, keuangan, administrasi anggota, aspirasi siswa, kearsipan foto, hingga pratinjau landing page publik.
+                                Akses terpadu ke seluruh modul pemantauan organisasi, keuangan, administrasi anggota, aspirasi siswa, kearsipan foto, hingga pratinjau halaman publik.
                             </p>
                         </div>
 
@@ -224,16 +224,16 @@
 
                                 <div class="relative z-10 mt-auto pt-4">
                                     @if($canAccess('finance'))
-                                        <a href="{{ route('finance.index') }}" aria-label="Lihat Statistik Keuangan" class="apple-glass-btn">
-                                            <span>Statistik Keuangan</span>
+                                        <a href="{{ route('finance.index') }}" aria-label="Lihat Infaq Keuangan" class="apple-glass-btn">
+                                            <span>Infaq Keuangan</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['finance']['title']) }}', {{ json_encode($getAllowedLabels('finance')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['finance']['title']) }}', {{ json_encode($getAllowedLabels('finance')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                                            <span>Statistik Keuangan (Terkunci)</span>
+                                            <span>Infaq Keuangan (Terkunci)</span>
                                         </button>
                                     @endif
                                 </div>
@@ -267,7 +267,7 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Update susunan divisi, anggota terverifikasi, dan program kerja kepengurusan.
+                                        Perbarui susunan divisi, anggota terverifikasi, dan program kerja kepengurusan.
                                     </p>
                                 </div>
 
@@ -280,7 +280,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['admin_osis']['title']) }}', {{ json_encode($getAllowedLabels('admin_osis')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['admin_osis']['title']) }}', {{ json_encode($getAllowedLabels('admin_osis')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Data OSIS (Terkunci)</span>
                                         </button>
@@ -317,7 +317,7 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Analisis pendaftar otomatis, seleksi berkas, dan sistem scoring berbasis AI.
+                                        Analisis pendaftar otomatis, seleksi berkas, dan sistem penilaian berbasis kecerdasan buatan.
                                     </p>
                                 </div>
 
@@ -330,7 +330,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['calon_osis']['title']) }}', {{ json_encode($getAllowedLabels('calon_osis')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['calon_osis']['title']) }}', {{ json_encode($getAllowedLabels('calon_osis')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Data Calon OSIS (Terkunci)</span>
                                         </button>
@@ -356,7 +356,7 @@
                                                 </svg>
                                             </div>
                                             <h4 class="font-bold text-slate-900 text-base group-hover/card:text-[#571319] transition-colors leading-snug">
-                                                Manajemen Event
+                                                Manajemen Acara
                                             </h4>
                                         </div>
                                         @if(!$canAccess('event'))
@@ -367,22 +367,22 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Kelola agenda kegiatan, absensi kehadiran QR Code, dan pantau rekapitulasi.
+                                        Kelola agenda kegiatan, absensi kehadiran kode QR, dan pantau rekapitulasi.
                                     </p>
                                 </div>
 
                                 <div class="relative z-10 mt-auto pt-4">
                                     @if($canAccess('event'))
-                                        <a href="{{ route('event.index') }}" aria-label="Lihat Manajemen Event" class="apple-glass-btn">
-                                            <span>Manajemen Event</span>
+                                        <a href="{{ route('event.index') }}" aria-label="Lihat Manajemen Acara" class="apple-glass-btn">
+                                            <span>Manajemen Acara</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['event']['title']) }}', {{ json_encode($getAllowedLabels('event')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['event']['title']) }}', {{ json_encode($getAllowedLabels('event')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                                            <span>Manajemen Event (Terkunci)</span>
+                                            <span>Manajemen Acara (Terkunci)</span>
                                         </button>
                                     @endif
                                 </div>
@@ -418,22 +418,22 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Tracking status alur proposal, surat pengesahan, dan laporan kegiatan organisasi.
+                                        Lacak status alur proposal, surat pengesahan, dan laporan kegiatan organisasi.
                                     </p>
                                 </div>
 
                                 <div class="relative z-10 mt-auto pt-4">
                                     @if($canAccess('reports'))
-                                        <a href="{{ route('reports.index') }}" aria-label="Lihat Tracking Laporan" class="apple-glass-btn">
-                                            <span>Tracking Laporan</span>
+                                        <a href="{{ route('reports.index') }}" aria-label="Lihat Pelacakan Laporan" class="apple-glass-btn">
+                                            <span>Pelacakan Laporan</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['reports']['title']) }}', {{ json_encode($getAllowedLabels('reports')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['reports']['title']) }}', {{ json_encode($getAllowedLabels('reports')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                                            <span>Tracking Laporan (Terkunci)</span>
+                                            <span>Pelacakan Laporan (Terkunci)</span>
                                         </button>
                                     @endif
                                 </div>
@@ -480,7 +480,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['visionmission']['title']) }}', {{ json_encode($getAllowedLabels('visionmission')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['visionmission']['title']) }}', {{ json_encode($getAllowedLabels('visionmission')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Kelola Visi Misi (Terkunci)</span>
                                         </button>
@@ -517,7 +517,7 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Bagan organisasi, susunan pengurus tiap divisi, dan pencetakan ID Card pengurus.
+                                        Bagan organisasi, susunan pengurus tiap divisi, dan pencetakan kartu identitas pengurus.
                                     </p>
                                 </div>
 
@@ -530,7 +530,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['struktur']['title']) }}', {{ json_encode($getAllowedLabels('struktur')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['struktur']['title']) }}', {{ json_encode($getAllowedLabels('struktur')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Struktur Organisasi (Terkunci)</span>
                                         </button>
@@ -577,7 +577,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['suara']['title']) }}', {{ json_encode($getAllowedLabels('suara')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['suara']['title']) }}', {{ json_encode($getAllowedLabels('suara')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Kotak Aspirasi (Terkunci)</span>
                                         </button>
@@ -624,7 +624,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['berita']['title']) }}', {{ json_encode($getAllowedLabels('berita')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['berita']['title']) }}', {{ json_encode($getAllowedLabels('berita')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Kelola Berita (Terkunci)</span>
                                         </button>
@@ -673,7 +673,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['arsip_index']['title']) }}', {{ json_encode($getAllowedLabels('arsip_index')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['arsip_index']['title']) }}', {{ json_encode($getAllowedLabels('arsip_index')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Galeri Foto (Terkunci)</span>
                                         </button>
@@ -696,7 +696,7 @@
                                                 </svg>
                                             </div>
                                             <h4 class="font-bold text-slate-900 text-base group-hover/card:text-[#571319] transition-colors leading-snug">
-                                                Upload Kenangan Baru
+                                                Unggah Kenangan Baru
                                             </h4>
                                         </div>
                                         @if(!$canAccess('arsip_create'))
@@ -720,7 +720,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['arsip_create']['title']) }}', {{ json_encode($getAllowedLabels('arsip_create')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['arsip_create']['title']) }}', {{ json_encode($getAllowedLabels('arsip_create')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                                             <span>Tambah Kenangan (Terkunci)</span>
                                         </button>
@@ -742,7 +742,7 @@
                                                 </svg>
                                             </div>
                                             <h4 class="font-bold text-slate-900 text-base group-hover/card:text-[#571319] transition-colors leading-snug">
-                                                Logbook Aktivitas
+                                                Catatan Aktivitas
                                             </h4>
                                         </div>
                                         @if(!$canAccess('logbook'))
@@ -753,28 +753,28 @@
                                         @endif
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Pantau rekam jejak aksi pengurus secara otomatis, riwayat CRUD, verifikasi persetujuan, dan perubahan data.
+                                        Pantau rekam jejak aksi pengurus secara otomatis, riwayat ubah data, verifikasi persetujuan, dan perubahan sistem.
                                     </p>
                                 </div>
 
                                 <div class="relative z-10 mt-auto pt-4">
                                     @if($canAccess('logbook'))
-                                        <a href="{{ route('logbook.index') }}" aria-label="Buka Logbook Aktivitas" class="apple-glass-btn">
-                                            <span>Buka Logbook</span>
+                                        <a href="{{ route('logbook.index') }}" aria-label="Buka Catatan Aktivitas" class="apple-glass-btn">
+                                            <span>Buka Catatan</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                                             </svg>
                                         </a>
                                     @else
-                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['logbook']['title']) }}', {{ json_encode($getAllowedLabels('logbook')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk role Anda">
+                                        <button type="button" onclick="openRoleDeniedModal('{{ addslashes($dashboardAccess['logbook']['title']) }}', {{ json_encode($getAllowedLabels('logbook')) }})" class="apple-glass-btn-locked" title="Akses terbatas untuk jabatan Anda">
                                             <svg width="14" height="14" style="width:14px;height:14px;min-width:14px;max-width:14px;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                                            <span>Buka Logbook (Terkunci)</span>
+                                            <span>Buka Catatan (Terkunci)</span>
                                         </button>
                                     @endif
                                 </div>
                             </div>
 
-                            <!-- 12. Matriks Hak Akses (RBAC) -->
+                            <!-- 12. Matriks Hak Akses -->
                             @if($currentRole === 'ketua' || (Auth::check() && Auth::user()->email === '15240006@nusamandiri.ac.id'))
                             <div class="apple-glass-card group/card relative overflow-hidden rounded-[2rem] p-6 flex flex-col justify-between border-rose-300/40">
                                 <div class="apple-glass-specular"></div>
@@ -789,7 +789,7 @@
                                                 </svg>
                                             </div>
                                             <h4 class="font-bold text-slate-900 text-base group-hover/card:text-[#571319] transition-colors leading-snug">
-                                                Matriks RBAC
+                                                Matriks Hak Akses
                                             </h4>
                                         </div>
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200 shrink-0">
@@ -797,13 +797,13 @@
                                         </span>
                                     </div>
                                     <p class="text-xs text-slate-500 leading-relaxed mb-4">
-                                        Tinjau peta wewenang seluruh 12 jabatan kepengurusan, hak akses tiap modul, dan otoritas link WhatsApp.
+                                        Tinjau peta wewenang seluruh 12 jabatan kepengurusan, hak akses tiap modul, dan otoritas tautan WhatsApp.
                                     </p>
                                 </div>
 
                                 <div class="relative z-10 mt-auto pt-4">
-                                    <a href="{{ route('rbac.index') }}" aria-label="Buka Matriks Hak Akses RBAC" class="apple-glass-btn">
-                                        <span>Buka Matriks RBAC</span>
+                                    <a href="{{ route('rbac.index') }}" aria-label="Buka Matriks Hak Akses" class="apple-glass-btn">
+                                        <span>Buka Matriks Hak Akses</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M5 12h14M12 5l7 7-7 7"/>
                                         </svg>
@@ -825,25 +825,25 @@
                 {{-- Label --}}
                 <div style="display:flex; align-items:center; justify-content:center; gap:6px;">
                     <span style="width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;animation:fpvPulse 1.5s infinite;flex-shrink:0;box-shadow:0 0 8px rgba(52,211,153,0.9);"></span>
-                    <span style="font-size:10px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:#ffffff !important;text-shadow:0 1px 3px rgba(0,0,0,0.5);">Preview</span>
+                    <span style="font-size:10px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:#ffffff !important;text-shadow:0 1px 3px rgba(0,0,0,0.5);">Pratinjau</span>
                 </div>
 
-                {{-- Switcher Desktop / Mobile --}}
+                {{-- Switcher Komputer / Ponsel --}}
                 <div style="display:flex;gap:5px;">
-                    <button type="button" id="fpv-desktop" onclick="fpvSet('desktop')" title="Desktop View" class="fpv-switch-btn fpv-active" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;cursor:pointer;background:#ffffff !important;color:#9f1239 !important;border:none !important;outline:none !important;box-shadow:0 3px 8px rgba(0,0,0,0.25) !important;">
+                    <button type="button" id="fpv-desktop" onclick="fpvSet('desktop')" title="Tampilan Komputer" class="fpv-switch-btn fpv-active" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;cursor:pointer;background:#ffffff !important;color:#9f1239 !important;border:none !important;outline:none !important;box-shadow:0 3px 8px rgba(0,0,0,0.25) !important;">
                         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:inherit !important;">
                             <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
                             <line x1="8" y1="21" x2="16" y2="21"/>
                             <line x1="12" y1="17" x2="12" y2="21"/>
                         </svg>
-                        <span style="font-size:8px;font-weight:800;line-height:1;color:inherit !important;">Desktop</span>
+                        <span style="font-size:8px;font-weight:800;line-height:1;color:inherit !important;">Komputer</span>
                     </button>
-                    <button type="button" id="fpv-mobile" onclick="fpvSet('mobile')" title="Mobile View" class="fpv-switch-btn fpv-inactive" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;cursor:pointer;background:rgba(0,0,0,0.3) !important;color:#ffffff !important;border:1px solid rgba(255,255,255,0.3) !important;outline:none !important;">
+                    <button type="button" id="fpv-mobile" onclick="fpvSet('mobile')" title="Tampilan Ponsel" class="fpv-switch-btn fpv-inactive" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:10px;cursor:pointer;background:rgba(0,0,0,0.3) !important;color:#ffffff !important;border:1px solid rgba(255,255,255,0.3) !important;outline:none !important;">
                         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:inherit !important;">
                             <rect x="6" y="2" width="12" height="20" rx="2" ry="2"/>
                             <line x1="12" y1="18" x2="12.01" y2="18"/>
                         </svg>
-                        <span style="font-size:8px;font-weight:700;line-height:1;color:inherit !important;">Mobile</span>
+                        <span style="font-size:8px;font-weight:700;line-height:1;color:inherit !important;">Ponsel</span>
                     </button>
                 </div>
 

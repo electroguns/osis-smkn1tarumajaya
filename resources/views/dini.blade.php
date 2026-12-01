@@ -108,7 +108,7 @@
     $currentRole = $user ? $user->role : null;
     $currentRoleLabel = $user ? ucwords(str_replace('_', ' ', $user->role)) : 'Tamu / Belum Login';
 
-    // Pemetaan nama role resmi OSIS SMKN 1 Tarumajaya
+    // Pemetaan nama jabatan resmi OSIS SMKN 1 Tarumajaya
     $roleLabels = [
         'ketua' => 'Ketua OSIS',
         'wakil' => 'Wakil Ketua OSIS',
@@ -117,35 +117,35 @@
         'ketua_divisi_humas' => 'Ketua Divisi Humas',
         'ketua_divisi_agama' => 'Ketua Divisi Agama',
         'ketua_divisi_olahraga' => 'Ketua Divisi Olahraga',
-        'ketua_divisi_artmedia' => 'Ketua Divisi Art & Media',
+        'ketua_divisi_artmedia' => 'Ketua Divisi Seni & Media',
         'anggota_divisi_humas' => 'Anggota Divisi Humas',
         'anggota_divisi_agama' => 'Anggota Divisi Agama',
         'anggota_divisi_olahraga' => 'Anggota Divisi Olahraga',
-        'anggota_divisi_artmedia' => 'Anggota Divisi Art & Media',
+        'anggota_divisi_artmedia' => 'Anggota Divisi Seni & Media',
     ];
 
     $allPengurusRoles = array_keys($roleLabels);
 
     // Definisi hak akses setiap menu di sidebar:
     // 'allowed_roles' => null artinya publik / dapat diakses siapapun
-    // 'allowed_roles' => [...] artinya dibatasi hanya untuk role-role tersebut
+    // 'allowed_roles' => [...] artinya dibatasi hanya untuk jabatan-jabatan tersebut
     $sidebarNavItems = [
         [
             'id' => 'dashboard',
-            'title' => 'Dashboard Utama',
+            'title' => 'Dasbor Utama',
             'url' => url('/'),
             'target' => '_self',
             'active' => request()->is('/') && !request('preview'),
-            'allowed_roles' => null, // Semua role & publik
+            'allowed_roles' => null, // Semua jabatan & publik
             'icon' => '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>',
         ],
         [
             'id' => 'live_frontend',
-            'title' => 'Live Front End',
+            'title' => 'Pratinjau Situs Publik',
             'url' => url('/?preview=1'),
             'target' => '_blank',
             'active' => false,
-            'allowed_roles' => null, // Semua role & publik
+            'allowed_roles' => null, // Semua jabatan & publik
             'icon' => '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>',
         ],
         [
@@ -168,7 +168,7 @@
         ],
         [
             'id' => 'reports',
-            'title' => 'Tracking Laporan',
+            'title' => 'Pelacakan Laporan',
             'url' => route('reports.index'),
             'target' => '_self',
             'active' => request()->routeIs('reports.*'),
@@ -213,7 +213,7 @@
         ],
         [
             'id' => 'finance',
-            'title' => 'Keuangan',
+            'title' => 'Infaq Keuangan',
             'url' => route('finance.index'),
             'target' => '_self',
             'active' => request()->routeIs('finance.*'),
@@ -226,12 +226,12 @@
             'url' => route('arsip.index'),
             'target' => '_self',
             'active' => request()->routeIs('arsip.*'),
-            'allowed_roles' => null, // Publik & semua role
+            'allowed_roles' => null, // Publik & semua jabatan
             'icon' => '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>',
         ],
         [
             'id' => 'logbook',
-            'title' => 'Logbook Aktivitas',
+            'title' => 'Catatan Aktivitas',
             'url' => route('logbook.index'),
             'target' => '_self',
             'active' => request()->routeIs('logbook.*'),
@@ -240,7 +240,7 @@
         ],
         [
             'id' => 'rbac',
-            'title' => 'Matriks RBAC',
+            'title' => 'Matriks Hak Akses',
             'url' => route('rbac.index'),
             'target' => '_self',
             'active' => request()->routeIs('rbac.*'),
@@ -837,12 +837,12 @@
                         <a href="javascript:void(0)" 
                            onclick="openRoleDeniedModal('{{ addslashes($item['title']) }}', {{ json_encode($allowedNames) }})" 
                            class="nav-link menu-restricted" 
-                           title="Akses terbatas untuk role Anda">
+                           title="Akses terbatas untuk jabatan Anda">
                             <span class="menu-icon">
                                 {!! $item['icon'] !!}
                             </span>
                             <span>{{ $item['title'] }}</span>
-                            <span class="menu-lock-badge" title="Terkunci - Klik untuk melihat otoritas role">
+                            <span class="menu-lock-badge" title="Terkunci - Klik untuk melihat otoritas jabatan">
                                 <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                                 </svg>
@@ -864,7 +864,7 @@
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
                 </svg>
-                <span>ID Card & QR Saya</span>
+                <span>Kartu Anggota & QR Saya</span>
             </a>
             <form method="POST" action="{{ route('logout') }}" class="mt-1.5">
                 @csrf
@@ -872,7 +872,7 @@
                     <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
                     </svg>
-                    <span>Logout</span>
+                    <span>Keluar</span>
                 </button>
             </form>
             @else
@@ -880,7 +880,7 @@
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H2.25" />
                 </svg>
-                <span>Login Pengurus</span>
+                <span>Masuk Pengurus</span>
             </button>
             @endif
         </div>
@@ -914,7 +914,7 @@
                 <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                 </svg>
-                <span>Role Akun Anda: <strong>{{ auth()->check() ? ($roleLabels[auth()->user()->role] ?? $currentRoleLabel) : 'Tamu (Belum Login)' }}</strong></span>
+                <span>Jabatan Akun Anda: <strong>{{ auth()->check() ? ($roleLabels[auth()->user()->role] ?? $currentRoleLabel) : 'Tamu (Belum Masuk)' }}</strong></span>
             </div>
         </div>
 
@@ -923,7 +923,7 @@
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
                 </svg>
-                <span>Role yang Memiliki Hak Akses:</span>
+                <span>Jabatan yang Memiliki Hak Akses:</span>
             </div>
             <div class="role-allowed-list" id="deniedAllowedRolesList">
                 {{-- Diisi secara dinamis oleh JavaScript --}}

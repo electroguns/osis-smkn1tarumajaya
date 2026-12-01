@@ -50,11 +50,11 @@
             'ketua_divisi_humas' => 'Ketua Divisi Humas',
             'ketua_divisi_agama' => 'Ketua Divisi Agama',
             'ketua_divisi_olahraga' => 'Ketua Divisi Olahraga',
-            'ketua_divisi_artmedia' => 'Ketua Divisi Art & Media',
+            'ketua_divisi_artmedia' => 'Ketua Divisi Seni & Media',
             'anggota_divisi_humas' => 'Anggota Divisi Humas',
             'anggota_divisi_agama' => 'Anggota Divisi Agama',
             'anggota_divisi_olahraga' => 'Anggota Divisi Olahraga',
-            'anggota_divisi_artmedia' => 'Anggota Divisi Art & Media',
+            'anggota_divisi_artmedia' => 'Anggota Divisi Seni & Media',
         ];
 
         $currentRoleLabel = $roleLabels[$authRole] ?? ucwords(str_replace('_', ' ', $authRole ?? 'Tamu'));
@@ -66,7 +66,7 @@
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div class="space-y-2">
                 <div class="flex items-center space-x-2">
-                    <a href="{{ url('/') }}" aria-label="Landing Page"
+                    <a href="{{ url('/') }}" aria-label="Halaman Utama"
                         class="inline-flex items-center px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 text-xs font-bold uppercase tracking-wider hover:bg-rose-500/20 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor">
@@ -77,7 +77,7 @@
 
                     <div
                         class="inline-flex items-center px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 text-xs font-bold uppercase tracking-wider">
-                        <span>Admin Panel</span>
+                        <span>Panel Admin</span>
                     </div>
 
                     {{-- Tombol Info Hak Akses Halaman --}}
@@ -159,10 +159,10 @@
                                 @if ($isPimpinan)
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                        Role Anda
+                                        Jabatan Anda
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Peran Lain</span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Jabatan Lain</span>
                                 @endif
                             </div>
 
@@ -190,7 +190,7 @@
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <span class="text-emerald-500 font-bold shrink-0 flex items-center pt-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                                    <span>Melihat & mencetak seluruh ID Card pengurus.</span>
+                                    <span>Melihat & mencetak seluruh Kartu Anggota pengurus.</span>
                                 </li>
                             </ul>
                         </div>
@@ -210,10 +210,10 @@
                                 @if ($isBph)
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                        Role Anda
+                                        Jabatan Anda
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Peran Lain</span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Jabatan Lain</span>
                                 @endif
                             </div>
 
@@ -233,7 +233,7 @@
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <span class="text-emerald-500 font-bold shrink-0 flex items-center pt-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                                    <span>Melihat ID Card profil diri sendiri & Pimpinan.</span>
+                                    <span>Melihat Kartu Anggota profil diri sendiri & Pimpinan.</span>
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <span class="text-slate-400 font-bold shrink-0 flex items-center pt-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></span>
@@ -257,10 +257,10 @@
                                 @if ($isDivisi)
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase shadow-sm">
                                         <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                        Role Anda
+                                        Jabatan Anda
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Peran Lain</span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-600 text-[10px] font-bold"><svg class="h-3 w-3 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>Jabatan Lain</span>
                                 @endif
                             </div>
 
@@ -280,7 +280,7 @@
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <span class="text-emerald-500 font-bold shrink-0 flex items-center pt-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></span>
-                                    <span>Melihat ID Card rekan pengurus dalam divisi yang sama.</span>
+                                    <span>Melihat Kartu Anggota rekan pengurus dalam divisi yang sama.</span>
                                 </li>
                                 <li class="flex items-start gap-1.5">
                                     <span class="text-slate-400 font-bold shrink-0 flex items-center pt-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></span>
@@ -383,13 +383,13 @@
                                 </td>
 
                                 <td class="px-8 py-5 text-sm font-semibold text-rose-600">
-                                    {{ ucwords(str_replace('_', ' ', $item->role)) }}
+                                    {{ $roleLabels[$item->role] ?? ucwords(str_replace('_', ' ', $item->role)) }}
                                 </td>
 
                                 <td class="px-8 py-5 text-right">
                                     <div class="flex items-center justify-center gap-2">
-                                        {{-- ID Card --}}
-                                        <a href="{{ route('struktur.show', $item->id) }}" title="Lihat ID Card"
+                                        {{-- Kartu Anggota --}}
+                                        <a href="{{ route('struktur.show', $item->id) }}" title="Lihat Kartu Anggota"
                                             class="p-2 rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-emerald-600 hover:border-emerald-200 hover:bg-emerald-50 transition shadow-sm">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v14a2 2 0 01-2 2z" />
@@ -466,13 +466,13 @@
                         </div>
 
                         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-                            <a href="{{ route('struktur.show', $item->id) }}" title="Lihat ID Card"
+                            <a href="{{ route('struktur.show', $item->id) }}" title="Lihat Kartu Anggota"
                                 class="p-2 rounded-xl bg-emerald-500 text-white active:scale-95 transition shadow-sm text-xs font-bold flex items-center gap-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v14a2 2 0 01-2 2z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11a3 3 0 100-6 3 3 0 000 6z" />
                                 </svg>
-                                <span>ID Card</span>
+                                <span>Kartu Anggota</span>
                             </a>
 
                             @if ($item->canBeManagedBy(Auth::user()))

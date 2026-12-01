@@ -24,7 +24,7 @@ class FinanceController extends Controller
         ];
 
         if (!$user || !in_array($user->role, $allowedRoles)) {
-            abort(403, 'Anda tidak memiliki hak akses untuk membuka halaman Statistik Keuangan.');
+            abort(403, 'Anda tidak memiliki hak akses untuk membuka halaman Infaq Keuangan.');
         }
 
         // Mengambil semua data keuangan diurutkan dari yang terbaru

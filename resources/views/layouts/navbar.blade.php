@@ -41,10 +41,10 @@
                 </div>
 
                 <div id="user-auth-bar" class="flex items-center gap-2 flex-shrink-0">
-                    <span id="user-role-label" class="text-slate-200 text-xs hidden sm:block">Guest</span>
+                    <span id="user-role-label" class="text-slate-200 text-xs hidden sm:block">Tamu</span>
                     <button id="auth-button" aria-label="Autentikasi Pengguna" onclick="handleAuthButton()"
                         class="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full bg-rose-500 text-white hover:bg-rose-400 shadow-lg shadow-rose-500/20 transition-all active:scale-95">
-                        Login
+                        Masuk
                     </button>
                 </div>
 
@@ -113,7 +113,7 @@
                             <a href="#visi-misi" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Visi & Misi</a>
                             <a href="#struktur" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Struktur Organisasi</a>
                             <a href="#berita" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Berita Kegiatan</a>
-                            <a href="#keuangan" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Statistik Keuangan</a>
+                            <a href="#keuangan" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Infaq Keuangan</a>
                             <a href="#arsip" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-white/10 hover:text-rose-400 transition-all">Arsip Foto</a>
                         </div>
                     </div>
@@ -216,7 +216,7 @@
         </a>
         <a href="#keuangan" onclick="closeMobileMenu()"
             class="flex items-center gap-4 ml-3 px-4 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
-            <span class="text-sm font-medium">▪ Statistik Keuangan</span>
+            <span class="text-sm font-medium">▪ Infaq Keuangan</span>
         </a>
         <a href="#arsip" onclick="closeMobileMenu()"
             class="flex items-center gap-4 ml-3 px-4 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">
