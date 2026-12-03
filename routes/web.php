@@ -130,6 +130,7 @@ Route::post('/unsubscribe-bell', function (Request $request) {
 
 // --- Interaksi OSIS (Pendaftaran & Kotak Suara) ---
 Route::post('/osis/daftar', [OsisController::class, 'store'])->name('osis.store');
+Route::get('/osis/whatsapp-link', [OsisController::class, 'redirectWhatsAppLink'])->name('osis.whatsapp.join');
 Route::post('/osis/suara', [SuaraController::class, 'store'])->name('suara.store');
 Route::post('/osis/suara/kirim', [SuaraController::class, 'store'])->name('suara.kirim');
 
@@ -159,7 +160,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/toggle-registration', [OsisController::class, 'toggleRegistration'])->name('toggle');
 
         // Integrasi WhatsApp Link
-        Route::get('/whatsapp-link', [OsisController::class, 'getWhatsAppLink'])->name('whatsapp.get');
+        Route::get('/whatsapp-link', [OsisController::class, 'redirectWhatsAppLink'])->name('whatsapp.get');
         Route::post('/whatsapp-link', [OsisController::class, 'updateWhatsAppLink'])->name('whatsapp.update');
 
         // Laporan / Export

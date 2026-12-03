@@ -151,6 +151,7 @@
                             $whatsappLink = app('App\\Http\\Controllers\\OsisController')->getWhatsAppLink();
                         @endphp
                         <input id="whatsapp_link" name="whatsapp_link" type="url" required
+                            value="{{ old('whatsapp_link', $whatsappLink) }}"
                             class="w-full px-5 py-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 text-sm outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 transition-all duration-200"
                             placeholder="{{ $whatsappLink }}">
                     </div>
@@ -172,11 +173,11 @@
     </div>
 
     {{-- Modal Success Pendaftaran --}}
-    <div id="success-modal"
-        class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center z-50 p-4 transition-all duration-300 opacity-0">
+    <div id="success-modal" style="z-index: 10000;"
+        class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto transition-all duration-300 opacity-0">
 
-        <div id="modal-card"
-            class="bg-white rounded-3xl p-8 max-w-md w-full border border-slate-100 shadow-2xl shadow-slate-900/20 text-center transform scale-95 transition-all duration-300">
+        <div id="modal-card" style="max-height: 90vh; margin-top: auto; margin-bottom: auto;"
+            class="bg-white rounded-3xl p-8 max-w-md w-full overflow-y-auto border border-slate-100 shadow-2xl shadow-slate-900/20 text-center transform scale-95 transition-all duration-300">
 
             <div
                 class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-emerald-50 border border-emerald-100 mb-6 animate-bounce">
@@ -197,7 +198,7 @@
             </div>
 
             <div class="mt-6 space-y-3">
-                <a href="{{ route('admin.osis.whatsapp.get') }}" target="_blank" rel="noopener noreferrer"
+                <a href="{{ route('osis.whatsapp.join') }}" target="_blank" rel="noopener noreferrer"
                     class="w-full bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-green-200/80 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 text-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
                         viewBox="0 0 16 16">
@@ -207,7 +208,7 @@
                     <span>Gabung Grup Koordinasi</span>
                 </a>
 
-                <button id="close-modal"
+                <button type="button" id="close-modal"
                     class="w-full text-slate-400 hover:text-slate-600 font-medium py-2 text-xs transition-colors duration-150 tracking-wide">
                     Nanti Saja, Tutup Jendela
                 </button>

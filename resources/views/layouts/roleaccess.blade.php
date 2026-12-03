@@ -146,6 +146,26 @@
                 </span>
             </div>
 
+            @php
+                $canManageWhatsappLink = $currentRole && in_array(strtolower($currentRole), ['ketua', 'wakil', 'sekretaris', 'ketua_divisi_humas']);
+                $currentWaGroupLink = app(\App\Http\Controllers\OsisController::class)->getWhatsAppLink();
+                $waAllowedLabels = ['Ketua OSIS', 'Wakil Ketua OSIS', 'Sekretaris', 'Ketua Divisi Humas'];
+            @endphp
+
+            @if (session('success'))
+                <div class="mb-6 px-5 py-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-sm">
+                    <span>✓</span>
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
+
+            @if ($errors->has('whatsapp_link'))
+                <div class="mb-6 px-5 py-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-2.5 shadow-sm">
+                    <span>⚠</span>
+                    <span>{{ $errors->first('whatsapp_link') }}</span>
+                </div>
+            @endif
+
             {{-- ================= PUSAT KENDALI & MODUL TERPADU (ALL-IN-ONE 3-KOLOM LIQUID GLASS) ================= --}}
             <div class="mb-12">
                 <div class="apple-glass-panel group relative rounded-[2.5rem] p-6 sm:p-10 overflow-hidden transition-all">
@@ -158,7 +178,7 @@
 
                     <div class="relative z-10">
                         {{-- Header Pusat Kendali --}}
-                        <div class="mb-8">
+                        <div class="mb-6">
                             <div class="apple-glass-pill mb-2.5">
                                 <span class="w-2 h-2 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-700">Pusat Kontrol</span>
@@ -169,6 +189,72 @@
                             <p class="text-slate-500 text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
                                 Akses terpadu ke seluruh modul pemantauan organisasi, keuangan, administrasi anggota, aspirasi siswa, kearsipan foto, hingga pratinjau halaman publik.
                             </p>
+                        </div>
+
+                        {{-- Panel Pengaturan Cepat Tautan Grup Koordinasi WhatsApp --}}
+                        <div class="apple-glass-card rounded-3xl p-5 sm:p-6 mb-6 border border-white">
+                            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                <div class="flex items-start gap-4">
+                                    <div class="apple-icon-squircle shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" class="text-white">
+                                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">
+                                                Tautan Grup Koordinasi WhatsApp Pendaftaran
+                                            </h4>
+                                            @if ($canManageWhatsappLink)
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-wider">
+                                                    Akses Kelola
+                                                </span>
+                                            @else
+                                                <span class="apple-lock-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200 uppercase tracking-wider">
+                                                    <span>Terkunci</span>
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                            Calon pendaftar yang selesai mengisi formulir publik akan diarahkan ke tautan undangan grup ini tanpa perlu login.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                @if ($canManageWhatsappLink)
+                                    <form id="dashboard-wa-form" action="{{ route('admin.osis.whatsapp.update') }}" method="POST" onsubmit="return submitDashboardWaForm(event)"
+                                        style="flex: 1 1 360px;"
+                                        class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                                        @csrf
+                                        <input id="dashboard-wa-input" name="whatsapp_link" type="url" required
+                                            value="{{ old('whatsapp_link', $currentWaGroupLink) }}"
+                                            placeholder="https://chat.whatsapp.com/..."
+                                            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs sm:text-sm outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20">
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button type="submit" id="dashboard-wa-submit"
+                                                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-[#571319] hover:from-rose-500 hover:to-rose-800 text-white text-xs font-bold shadow-md transition cursor-pointer whitespace-nowrap">
+                                                Simpan Tautan WA
+                                            </button>
+                                            <a href="{{ route('osis.whatsapp.join') }}" target="_blank" rel="noopener noreferrer"
+                                                title="Uji buka tautan grup WhatsApp"
+                                                class="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition whitespace-nowrap">
+                                                Uji Grup
+                                            </a>
+                                        </div>
+                                    </form>
+                                @else
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <span style="max-width: 260px;" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 truncate" title="{{ $currentWaGroupLink }}">
+                                            {{ $currentWaGroupLink }}
+                                        </span>
+                                        <button type="button" onclick="openRoleDeniedModal('Tautan Grup WhatsApp', {{ json_encode($waAllowedLabels) }})"
+                                            class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 transition cursor-pointer">
+                                            Tautan WA (Terkunci)
+                                        </button>
+                                    </div>
+                                @endif
+                            </div>
+                            <div id="dashboard-wa-feedback" class="hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-bold"></div>
                         </div>
 
                         {{-- Grid 3 Kolom ke Kanan (Liquid Glass Style dengan Aksen Merah) --}}
@@ -1149,6 +1235,70 @@
                     } else {
                         window.open(url, '_blank');
                     }
+                }
+
+                async function submitDashboardWaForm(event) {
+                    event.preventDefault();
+                    const formEl = event.target;
+                    const inputEl = document.getElementById('dashboard-wa-input');
+                    const btnEl = document.getElementById('dashboard-wa-submit');
+                    const feedbackEl = document.getElementById('dashboard-wa-feedback');
+                    if (!formEl || !inputEl) return false;
+
+                    const link = inputEl.value.trim();
+                    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                    const csrf = window.csrfToken || (csrfMeta ? csrfMeta.getAttribute('content') : '');
+                    const origText = btnEl ? btnEl.textContent : 'Simpan Tautan WA';
+
+                    if (btnEl) {
+                        btnEl.disabled = true;
+                        btnEl.textContent = 'Menyimpan...';
+                    }
+                    if (feedbackEl) {
+                        feedbackEl.className = 'hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-bold';
+                        feedbackEl.removeAttribute('style');
+                    }
+
+                    try {
+                        const res = await fetch(formEl.action, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest',
+                                ...(csrf ? { 'X-CSRF-TOKEN': csrf } : {}),
+                            },
+                            body: JSON.stringify({ whatsapp_link: link }),
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.ok && data.success) {
+                            if (data.whatsapp_link) inputEl.value = data.whatsapp_link;
+                            if (feedbackEl) {
+                                feedbackEl.textContent = '✓ ' + (data.message || 'Tautan grup WhatsApp berhasil diperbarui!');
+                                feedbackEl.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-bold border';
+                                feedbackEl.style.cssText = 'background:#ecfdf5;border-color:#a7f3d0;color:#065f46;';
+                            }
+                        } else {
+                            const msg = (data.errors && Object.values(data.errors).flat()[0]) || data.message || 'Gagal memperbarui tautan WhatsApp.';
+                            if (feedbackEl) {
+                                feedbackEl.textContent = '⚠ ' + msg;
+                                feedbackEl.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-bold border';
+                                feedbackEl.style.cssText = 'background:#fff1f2;border-color:#fecdd3;color:#be123c;';
+                            }
+                        }
+                    } catch (err) {
+                        if (feedbackEl) {
+                            feedbackEl.textContent = '⚠ Terjadi gangguan jaringan saat menyimpan tautan WhatsApp.';
+                            feedbackEl.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-bold border';
+                            feedbackEl.style.cssText = 'background:#fff1f2;border-color:#fecdd3;color:#be123c;';
+                        }
+                    } finally {
+                        if (btnEl) {
+                            btnEl.disabled = false;
+                            btnEl.textContent = origText;
+                        }
+                    }
+                    return false;
                 }
 
                 // Fallback jika dini.blade.php tidak termuat atau modal dipanggil independen

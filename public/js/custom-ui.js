@@ -288,8 +288,12 @@
                     const activeCheck = item.querySelector(".check-icon");
                     if (activeCheck) activeCheck.classList.remove("hidden");
 
-                    // Close menu
+                    // Close menu and restore elevated form/card z-index
                     menu.classList.add("hidden");
+                    resetAncestors(container);
+                    trigger.style.borderColor = "#e2e8f0";
+                    trigger.style.boxShadow = "0 2px 6px rgba(0,0,0,0.03)";
+                    trigger.style.backgroundColor = "rgba(255, 255, 255, 0.92)";
                     const chevron = trigger.querySelector(".custom-select-chevron");
                     if (chevron) chevron.classList.remove("rotate-180");
 

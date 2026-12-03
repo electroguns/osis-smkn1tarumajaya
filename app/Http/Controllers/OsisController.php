@@ -378,44 +378,113 @@ class OsisController extends Controller
         return view('osis.export-approved-pdf', compact('approvedMembers'));
     }
 
-    public function getWhatsAppLink()
+    private function ensureSiteSettingsTable(): bool
     {
-        $path = 'whatsapp_links.json';
+        try {
+            if (!\Illuminate\Support\Facades\Schema::hasTable('site_settings')) {
+                \Illuminate\Support\Facades\Schema::create('site_settings', function ($table) {
+                    $table->string('key', 100)->primary();
+                    $table->text('value')->nullable();
+                    $table->timestamps();
+                });
+            }
+            return true;
+        } catch (\Throwable $e) {
+            Log::warning('site_settings table check failed: ' . $e->getMessage());
+            return false;
+        }
+    }
 
-        if (!Storage::exists($path)) {
-            Storage::put($path, json_encode(['default' => 'https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv']));
+    public function getWhatsAppLink(): string
+    {
+        $defaultLink = 'https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv';
+        $link = null;
+
+        if ($this->ensureSiteSettingsTable()) {
+            try {
+                $dbVal = \Illuminate\Support\Facades\DB::table('site_settings')
+                    ->where('key', 'whatsapp_group_link')
+                    ->value('value');
+                if (is_string($dbVal) && str_starts_with(trim($dbVal), 'https://chat.whatsapp.com/')) {
+                    $link = trim($dbVal);
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Failed reading whatsapp_group_link from DB: ' . $e->getMessage());
+            }
         }
 
-        $links = json_decode(Storage::get($path), true);
-        $link = $links['default'] ?? 'https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv';
-
-        if (!str_starts_with($link, 'https://chat.whatsapp.com/')) {
-            $link = 'https://chat.whatsapp.com/AbCdEfGhIjKlMnOpQrStUv';
+        if (!$link) {
+            $path = 'whatsapp_links.json';
+            if (Storage::exists($path)) {
+                $links = json_decode(Storage::get($path), true);
+                $candidate = trim((string) ($links['default'] ?? ''));
+                if (str_starts_with($candidate, 'https://chat.whatsapp.com/')) {
+                    $link = $candidate;
+                }
+            }
         }
 
-        return $link;
+        return $link ?: $defaultLink;
+    }
+
+    public function redirectWhatsAppLink()
+    {
+        return redirect()->away($this->getWhatsAppLink());
     }
 
     public function updateWhatsAppLink(Request $request)
     {
-        $request->validate([
-            'whatsapp_link' => 'required|url'
-        ]);
-
-        $link = $request->whatsapp_link;
-
-        if (!str_starts_with($link, 'https://chat.whatsapp.com/')) {
-            return back()->withErrors(['whatsapp_link' => 'Link harus berupa undangan grup WhatsApp yang valid.']);
-        }
-
-        if (!Auth::check() || !in_array(Auth::user()->role, ['ketua', 'wakil', 'sekretaris', 'ketua_divisi_humas'])) {
+        if (!Auth::check() || !in_array(strtolower((string) Auth::user()->role), ['ketua', 'wakil', 'sekretaris', 'ketua_divisi_humas'])) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => false, 'message' => 'Anda tidak memiliki izin untuk memperbarui tautan grup WhatsApp.'], 403);
+            }
             abort(403, 'Anda tidak memiliki izin untuk update link grup WhatsApp.');
         }
 
-        $path = 'whatsapp_links.json';
-        Storage::put($path, json_encode(['default' => $link]));
+        $link = trim((string) $request->input('whatsapp_link', ''));
+        $request->merge(['whatsapp_link' => $link]);
 
-        return redirect()->back()->with('success', 'Link grup WhatsApp berhasil diperbarui!');
+        $request->validate([
+            'whatsapp_link' => 'required|url',
+        ]);
+
+        if (!str_starts_with($link, 'https://chat.whatsapp.com/')) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => false, 'message' => 'Tautan harus diawali https://chat.whatsapp.com/'], 422);
+            }
+            return back()->withErrors(['whatsapp_link' => 'Link harus berupa undangan grup WhatsApp yang valid (https://chat.whatsapp.com/...).'])->withInput();
+        }
+
+        if ($this->ensureSiteSettingsTable()) {
+            try {
+                \Illuminate\Support\Facades\DB::table('site_settings')->updateOrInsert(
+                    ['key' => 'whatsapp_group_link'],
+                    ['value' => $link, 'updated_at' => now(), 'created_at' => now()]
+                );
+            } catch (\Throwable $e) {
+                Log::warning('Failed persisting whatsapp_group_link to DB: ' . $e->getMessage());
+            }
+        }
+
+        Storage::put('whatsapp_links.json', json_encode(['default' => $link]));
+
+        \App\Services\ActivityLogger::log(
+            'UBAH',
+            'Tautan WhatsApp',
+            'Memperbarui tautan grup WhatsApp koordinasi pendaftaran OSIS',
+            null,
+            ['whatsapp_link' => $link]
+        );
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Tautan grup WhatsApp berhasil diperbarui!',
+                'whatsapp_link' => $link,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Tautan grup WhatsApp berhasil diperbarui!');
     }
 
     public function toggleRegistration(Request $request)
